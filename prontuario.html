@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prontuário Eletrônico - Estrutura</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container-fluid justify-content-center">
+            <span class="navbar-brand mb-0 h1">Prontuário Eletrônico</span>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <form onsubmit="MostrarDados(); return false;">
+
+            <!-- Dados do Paciente -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white text-center">
+                    Dados do Paciente
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="nome" class="form-label">Nome:</label>
+                            <input type="text" id="nome" name="nome" class="form-control" minlength="10" placeholder="Ex: Rafael">
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="idade" class="form-label">Idade:</label>
+                            <input type="number" id="idade" name="idade" class="form-control" min="0" max="150" placeholder="Ex: 19" required>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="genero" class="form-label">Sexo:</label>
+                            <select id="genero" name="genero" class="form-select" required>
+                                <option value="" disabled selected>Selecione</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="feminino">Feminino</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sinais Vitais -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white text-center">
+                    Sinais Vitais
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="pressao" class="form-label">Pressão Arterial:</label>
+                            <input type="text" id="pressao" name="pressao" class="form-control" placeholder="Ex: 120/80">
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="temperatura" class="form-label">Temperatura:</label>
+                            <input type="text" id="temperatura" name="temperatura" class="form-control" placeholder="Ex: 36.5 °C">
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="frequencia" class="form-label">Frequência Cardíaca:</label>
+                            <input type="text" id="frequencia" name="frequencia" class="form-control" placeholder="Ex: 70 bpm">
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="saturacao" class="form-label">Saturação:</label>
+                            <input type="text" id="saturacao" name="saturacao" class="form-control" placeholder="%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evolução do Paciente -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white text-center">
+                    Evolução do paciente
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="descricao_evolucao" class="form-label">Descreva a evolução:</label>
+                            <textarea id="descricao_evolucao" name="descricao_evolucao" rows="4" class="form-control" placeholder="Ex: Paciente apresentou melhora significativa após administração de medicação."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicação -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white text-center">
+                    Medicação
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="medicamento" class="form-label">Medicamento:</label>
+                            <input type="text" id="medicamento" name="medicamento" class="form-control" placeholder="Ex: Dipirona 500mg">
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="dosagem" class="form-label">Dosagem:</label>
+                            <input type="text" id="dosagem" name="dosagem" class="form-control" placeholder="Ex: 1 comprimido a cada 8 horas">
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+                            <label for="horario" class="form-label">Horário:</label>
+                            <input type="time" id="horario" name="horario" class="form-control" placeholder="Ex: 8:00, 16:00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão -->
+            <div class="text-end mb-5">
+                <button class="btn btn-primary" type="submit">Salvar Prontuário</button>
+            </div>
+
+            <!-- Caixa de resultado -->
+             <div id="resultado" class="alert alert-secondary d-none text-center"></div>
+
+             <div class="toast position-fixed bottom-0 end-0 p-3" id="toastSucesso">
+                <div class="toast-header">
+                    <strong class="me-auto">Sistema</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">
+                    Prontuário salvo com sucesso!
+                </div>
+             </div>
+
+        </form>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function MostrarDados() {
+        let nome = document.getElementById("nome").value;
+        let idade = document.getElementById("idade").value;
+        let genero = document.getElementById("genero").value;
+        let pressao = document.getElementById("pressao").value;
+        let temperatura = document.getElementById("temperatura").value;
+        let frequencia = document.getElementById("frequencia").value;
+        let saturacao = document.getElementById("saturacao").value;
+        let descricao_evolucao = document.getElementById("descricao_evolucao").value;
+        let medicamento = document.getElementById("medicamento").value;
+        let dosagem = document.getElementById("dosagem").value;
+        let horario = document.getElementById("horario").value;
+
+        let resultado = `
+        <h5>Prontuário do Paciente</h5>
+        Nome: ${nome} <br>
+        Idade: ${idade} <br>
+        Sexo: ${genero} <br>
+        Pressão Arterial: ${pressao} <br>
+        Temperatura: ${temperatura} <br>
+        Frequência Cardíaca: ${frequencia} <br>
+        Saturação: ${saturacao}<br>
+        Evolução: ${descricao_evolucao} <br>
+        Medicamento: ${medicamento} <br>
+        Dosagem: ${dosagem} <br>
+        Horário: ${horario} <br>
+        `;
+
+        let caixa = document.getElementById("resultado");
+        caixa.innerHTML = resultado;
+        caixa.classList.remove("d-none");
+
+        let toast = new bootstrap.Toast(document.getElementById("toastSucesso"));
+        toast.show();
+    }
+
+</script>
+
+</body>
+</html>
